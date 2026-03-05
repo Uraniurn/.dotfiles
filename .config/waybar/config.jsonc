@@ -1,0 +1,75 @@
+{
+  "layer": "top",
+  "position": "top",
+  "modules-left": ["custom/coffee", "hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["custom/weather", "cpu", "memory", "pulseaudio", "battery"],
+
+  "custom/coffee": {
+    "exec": "~/.config/waybar/scripts/coffee.sh",
+    "interval": 60,
+    "tooltip": false
+  },
+  
+  "custom/weather":{
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "interval":1800,
+    "tooltip":false
+  },
+
+  "hyprland/workspaces": {
+	"persistent-workspaces": {
+		"*": 4
+	},
+	"format": "{icon}",
+	"active_icon": "☕",
+	"format-icon": {
+		"1": "1",
+		"2": "2",
+		"3": "3",
+		"empty": "🍵",
+		"default": " "
+	},
+	"on-click": "activate",
+	"on-scroll-up": "hyprctl dispatch workspace e+1",
+	"on-scroll-down": "hyprctl dispatch workspace e-1",
+	"active-only": false,
+	"sort-by-number": true
+   },
+
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "cpu": {
+    "format": "{usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "format": "{percentage}%",
+    "tooltip": true
+  },
+
+  "battery": {
+    "format": "{capacity}%",
+    "tooltip": true
+  },
+  "pulseaudio": {
+	  "format": "{volume}% {icon}",
+	  "format-bluetooth": "{volume}% {icon}",
+	  "on-click-left": "mute",
+	  "on-click-right": "pavucontrol",
+	  "min": 0,
+	  "max-volume": 100,
+	  "scroll-step": 1,
+	  "format-icons": {
+		  "headphone": "",
+		  "hands-free": "",
+		  "phone": "",
+		  "default": ["","",""]
+		}
+
+  }
+}
